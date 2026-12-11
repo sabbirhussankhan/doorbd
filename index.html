@@ -165,15 +165,18 @@
     top: 0;
     left: 0;
     right: 0;
-    z-index: 40;
+    z-index: 45;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
     padding: max(10px, calc(14 * var(--c))) max(14px, calc(32 * var(--c)));
-    pointer-events: none;
     color: var(--text);
-    transition: color 0.45s var(--ease-out), opacity 350ms var(--ease-out);
+    background: rgba(248, 245, 236, 0.90);
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    border-bottom: 1px solid rgba(22, 38, 28, 0.08);
+    transition: color 0.45s var(--ease-out), background-color 0.45s var(--ease-out), border-color 0.45s var(--ease-out), opacity 350ms var(--ease-out);
   }
 
   .nav-brand {
@@ -285,6 +288,8 @@
   /* Light Cream Nav Mode on Dark Forest Scene 6 */
   .site-nav.light {
     color: var(--text-on-dark);
+    background: rgba(17, 36, 24, 0.86);
+    border-bottom-color: rgba(247, 242, 231, 0.14);
   }
   .site-nav.light .nav-brand span {
     color: var(--gold-light);
@@ -415,6 +420,8 @@
      ===================================================================== */
   #stage {
     position: relative;
+    z-index: 1;
+    isolation: isolate;
     width: 100%;
     height: 100svh;
     overflow: hidden;
@@ -1596,16 +1603,40 @@
     padding: var(--space-8);
     box-shadow: var(--shadow-float);
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: var(--space-8);
     align-items: center;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .shop-pack-builder > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .shop-pack-builder h3,
+  .shop-pack-builder p {
+    overflow-wrap: break-word;
+  }
+
+  .pack-controls-row {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
   }
 
   @media (max-width: 820px) {
     .shop-pack-builder {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       padding: var(--space-6);
+      gap: var(--space-6);
       text-align: center;
+    }
+    .pack-controls-row {
+      justify-content: center;
     }
   }
 
@@ -1614,6 +1645,8 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-4);
+    width: 100%;
+    max-width: 100%;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(231, 206, 150, 0.25);
     border-radius: var(--radius-lg);
@@ -1621,8 +1654,12 @@
   }
 
   .pack-slot {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 86px;
+    aspect-ratio: 1 / 1;
     width: 86px;
-    height: 86px;
+    height: auto;
     border-radius: var(--radius-md);
     border: 1.5px dashed rgba(231, 206, 150, 0.40);
     background: rgba(255, 255, 255, 0.05);
@@ -1643,6 +1680,9 @@
   .pack-slot img {
     width: 100%;
     height: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
     object-fit: contain;
     opacity: 0;
     transform: scale(0.55);
@@ -1669,6 +1709,7 @@
 
   .pack-seg {
     display: inline-flex;
+    max-width: 100%;
     background: rgba(255, 255, 255, 0.10);
     border: 1px solid rgba(231, 206, 150, 0.30);
     border-radius: var(--radius-pill);
@@ -1692,6 +1733,28 @@
   .pack-seg-btn.active {
     background: var(--gold-light);
     color: #152318;
+  }
+
+  @media (max-width: 480px) {
+    .shop-pack-builder {
+      padding: 20px 16px;
+      gap: var(--space-4);
+    }
+    .pack-slots-tray {
+      padding: 14px 12px;
+      gap: 10px;
+    }
+    .pack-slot {
+      padding: 6px;
+    }
+    .pack-seg-btn {
+      padding: 0 14px;
+    }
+    .shop-pack-builder .btn-gold {
+      max-width: 100%;
+      padding: 0 18px;
+      font-size: 15px;
+    }
   }
 
   .shop-footer {
@@ -2570,7 +2633,7 @@
         <h3 style="font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.25">নিজের মতো ১, ২ বা ৩ পিসের প্যাক সাজান</h3>
         <p style="margin-top:8px;color:var(--muted-on-dark);font-size:15px">স্লটে ক্লিক করে বার বসান—পছন্দের প্যাক সিলেক্ট করে অর্ডার করলেই সেই পরিমাণ নিয়ে অর্ডার ফর্ম খুলে যাবে।</p>
 
-        <div style="margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:inherit">
+        <div class="pack-controls-row">
           <div class="pack-seg" role="radiogroup" aria-label="প্যাক পরিমাণ">
             <button type="button" class="pack-seg-btn active num" data-builder-qty="1">১ পিস</button>
             <button type="button" class="pack-seg-btn num" data-builder-qty="2">২ পিস</button>
