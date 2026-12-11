@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  /* Forest + Cream + Antique Gold Token System */
+  --bg: #f8f5ec;
+  --hero-bg: #0d2116;
+  --surface: #ffffff;
+  --surface-2: #efece0;
+  --surface-sage: #e8efe6;
+  --surface-dark: #112418;
+  --forest: #173524;
+  --forest-hover: #0f2619;
+  --gold: #c8a45d;
+  --gold-light: #e7ce96;
+  --gold-tint: #fbf5e6;
+  --text: #16261c;
+  --text-secondary: #3b4e41;
+  --muted: #586b5e;
+  --text-on-dark: #f7f2e7;
+  --muted-on-dark: #d3dec9;
+  --border: #d8dec8;
+  --border-control: #778b7b;
+  --border-hairline: rgba(22, 38, 28, 0.16);
+
+  /* Status Tokens */
+  --status-success-bg: #e4f2e8;
+  --status-success-text: #175e30;
+  --status-warn-bg: #fcf3df;
+  --status-warn-text: #7c4a0a;
+  --status-danger-bg: #fcebec;
+  --status-danger-text: #9e1c2b;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans",
+    system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(18, 38, 25, 0.06),
+    0 8px 24px rgba(18, 38, 25, 0.09);
+  --shadow-float: 0 2px 6px rgba(18, 38, 25, 0.09),
+    0 20px 48px rgba(18, 38, 25, 0.2);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sprite crop helpers for the botanical ingredient thumbnails */
+.sheet-crop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-size: 204.8% 204.8%;
+  background-repeat: no-repeat;
+}
+
+.q-tl {
+  background-position: 1.15% 1.15%;
+}
+.q-tr {
+  background-position: 98.85% 1.15%;
+}
+.q-bl {
+  background-position: 1.15% 98.85%;
+}
+.q-br {
+  background-position: 98.85% 98.85%;
+}
+
+/* Hero atmospheric mist drift (GPU transform + opacity only) */
+@keyframes mistFloatA {
+  0% {
+    transform: translate3d(-3.5%, 0, 0);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(3.5%, -1.8%, 0);
+    opacity: 0.76;
+  }
+}
+
+@keyframes mistFloatB {
+  0% {
+    transform: translate3d(3.2%, 0, 0);
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(-3.2%, 1.6%, 0);
+    opacity: 0.68;
+  }
+}
+
+.mist-veil-a {
+  animation: mistFloatA 9.5s var(--ease-in-out) infinite alternate;
+}
+
+.mist-veil-b {
+  animation: mistFloatB 11.5s var(--ease-in-out) infinite alternate;
+}
+
+.mist-paused .mist-veil-a,
+.mist-paused .mist-veil-b {
+  animation-play-state: paused;
+}
+
+.forest-leaf.depth-far {
+  filter: blur(0.9px);
+}
+
+.forest-leaf.depth-fore {
+  filter: blur(2.6px);
+}
+
+/* Marquee SVG loop on Final Pedestal */
+@keyframes marqueeSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marqueeSlide 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mist-veil-a,
+  .mist-veil-b,
+  .marquee-track {
+    animation: none !important;
+  }
+  .hero-leaves-layer {
+    display: none !important;
+  }
+}

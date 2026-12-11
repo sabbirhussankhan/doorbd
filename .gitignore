@@ -1,0 +1,14 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build & static export
+/.next/
+/out/
+next-env.d.ts
+
+# Logs & misc
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
